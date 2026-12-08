@@ -16,6 +16,13 @@ spring:
           payment-service:
             connect-timeout: 2000
             read-timeout: 3000
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: booking-service
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
 resilience4j:
   circuitbreaker:
@@ -55,6 +62,10 @@ resilience4j:
 ticketflow:
   bookings:
     currency: MAD
+  kafka:
+    topics:
+      payment-succeeded: ticketflow.payment.succeeded
+      payment-failed: ticketflow.payment.failed
 
 management:
   endpoints:
