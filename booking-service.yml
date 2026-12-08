@@ -2,6 +2,15 @@ server:
   port: 8083
 
 spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/booking_db
+    username: ticketflow
+    # Le mot de passe n'est volontairement PAS ici : variable d'environnement SPRING_DATASOURCE_PASSWORD
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
   cloud:
     openfeign:
       circuitbreaker:
