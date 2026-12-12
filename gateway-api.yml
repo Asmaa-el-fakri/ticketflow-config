@@ -1,3 +1,4 @@
+
 server:
   port: 8080
 
@@ -17,27 +18,34 @@ spring:
             - id: customer-service
               uri: lb://customer-service
               predicates:
-                - Path=/api/customers/**
+                - Path=/api/customers/**, /api/v1/customers/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}
+
             - id: event-service
               uri: lb://event-service
               predicates:
-                - Path=/api/events/**
+                - Path=/api/events/**, /api/v1/events/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}
+
             - id: booking-service
               uri: lb://booking-service
               predicates:
-                - Path=/api/bookings/**
+                - Path=/api/bookings/**, /api/v1/bookings/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}
+
             - id: payment-service
               uri: lb://payment-service
               predicates:
-                - Path=/api/payments/*, /api/payments/*/simulate
+                - Path=/api/payments/*, /api/payments/*/simulate, /api/v1/payments/*, /api/v1/payments/*/simulate
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}
 
 management:
   endpoint:
