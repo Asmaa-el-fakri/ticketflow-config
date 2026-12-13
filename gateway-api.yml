@@ -46,6 +46,13 @@ spring:
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
                 - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}
+            - id: ticket-service
+              uri: lb://ticket-service
+              predicates:
+                - Path=/api/tickets/**, /api/v1/tickets/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}   
 
 management:
   endpoint:
