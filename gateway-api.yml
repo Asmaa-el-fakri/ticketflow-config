@@ -52,7 +52,14 @@ spring:
                 - Path=/api/tickets/**, /api/v1/tickets/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
-                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}   
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}  
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/notifications/**, /api/v1/notifications/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}
 
 management:
   endpoint:
