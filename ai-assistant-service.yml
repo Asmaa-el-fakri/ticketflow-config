@@ -1,0 +1,15 @@
+server:
+  port: 8088
+
+ticketflow:
+  assistant:
+    mcp-service: mcp-tool-server
+    web-url: http://localhost:4200
+    model: local
+    context-ttl: PT30M
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
