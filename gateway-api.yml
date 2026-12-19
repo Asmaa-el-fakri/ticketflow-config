@@ -60,6 +60,13 @@ spring:
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
                 - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment}
+            - id: ai-assistant-service
+              uri: lb://ai-assistant-service
+              predicates:
+                - Path=/api/assistant/**, /api/v1/assistant/**, /webhooks/telegram
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+                - RewritePath=/api/v1/(?<segment>.*), /api/$\{segment} 
 
 management:
   endpoint:
