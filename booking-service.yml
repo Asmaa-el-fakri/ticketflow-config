@@ -114,4 +114,4 @@ management:
       enabled: true
   endpoint:
     health:
-      show-details: always
+      show-details: when-authorized
