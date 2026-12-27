@@ -34,6 +34,7 @@ ticketflow:
       booking-cancelled: ticketflow.booking.cancelled
       payment-succeeded: ticketflow.payment.succeeded
       payment-failed: ticketflow.payment.failed
+      payment-refunded: ticketflow.payment.refunded
       ticket-issued: ticketflow.ticket.issued
       notification-dlt: ticketflow.notification.dlt
 
