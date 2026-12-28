@@ -1,12 +1,22 @@
 server:
   port: 8088
 
+spring:
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:3b
+          temperature: 0.2
+
 ticketflow:
   assistant:
     mcp-service: mcp-tool-server
+    booking-service: booking-service
     web-url: http://localhost:4200
-    model: local
     context-ttl: PT30M
+    rate-limit-per-minute: 20
 
 management:
   endpoints:
